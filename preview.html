@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Image Plus - Photo & Print Studio | Sunnybank Plaza</title>
+<meta name="description" content="Image Plus is a Sunnybank Plaza photo printing, framing, passport photo and design studio." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #070707;
+    --ink-2: #111111;
+    --charcoal: #1b1b1b;
+    --panel: #202020;
+    --panel-2: #292723;
+    --cream: #f5efe3;
+    --cream-2: #fffaf0;
+    --white: #fbfaf7;
+    --muted: rgba(251,250,247,0.66);
+    --faint: rgba(251,250,247,0.14);
+    --gold: #c9a84c;
+    --gold-2: #ebcd73;
+    --copper: #d45b22;
+    --blue: #1f5e9d;
+    --green: #789a6a;
+    --shadow: 0 30px 80px rgba(0,0,0,0.45);
+    --radius: 28px;
+    --radius-sm: 16px;
+    --max: 1180px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(201,168,76,0.16), transparent 28rem),
+      radial-gradient(circle at 82% 18%, rgba(31,94,157,0.18), transparent 24rem),
+      var(--ink);
+    color: var(--white);
+    font-family: "DM Sans", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    z-index: 999;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(180deg, black, transparent 85%);
+  }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; }
+  .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+  .mono {
+    font-family: "DM Mono", monospace;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .eyebrow {
+    color: var(--gold-2);
+    font-size: 0.72rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .eyebrow::before { content: ""; width: 34px; height: 1px; background: currentColor; opacity: 0.8; }
+  .section-title {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2.35rem, 5vw, 4.45rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    margin: 0;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+  .section-copy {
+    margin: 1rem 0 0;
+    max-width: 620px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 1rem;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: 3rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 52px;
+    padding: 0.95rem 1.5rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+  .btn:hover { transform: translateY(-3px); }
+  .btn-gold { background: var(--gold); color: var(--ink); box-shadow: 0 16px 36px rgba(201,168,76,0.24); }
+  .btn-gold:hover { background: var(--gold-2); }
+  .btn-ghost { border: 1px solid rgba(251,250,247,0.24); color: var(--white); background: rgba(255,255,255,0.03); }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-2); }
+  .btn-dark { background: var(--ink); color: var(--white); }
+  .btn-dark:hover { background: #232323; }
+
+  /* NAV */
+  .nav {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(var(--max), calc(100% - 28px));
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.72rem 0.82rem 0.72rem 1.15rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px;
+    background: rgba(10,10,10,0.68);
+    backdrop-filter: blur(22px);
+    box-shadow: 0 16px 54px rgba(0,0,0,0.32);
+  }
+  .nav.scrolled { border-color: rgba(201,168,76,0.36); background: rgba(10,10,10,0.84); }
+  .brand {
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: -0.05em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand span { color: var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 1.45rem; }
+  .nav-links a {
+    color: rgba(251,250,247,0.62);
+    text-decoration: none;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+  }
+  .nav-links a:hover { color: var(--gold-2); }
+  .nav-call {
+    background: var(--white);
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 0.72rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 8.8rem 0 4rem;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: -9rem;
+    bottom: -10rem;
+    width: 34rem;
+    height: 34rem;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.1);
+    filter: blur(30px);
+  }
+  .hero-wrap {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 5vw, 5.5rem);
+    align-items: center;
+  }
+  .hero-copy { padding-top: 2rem; }
+  h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(4rem, 8vw, 8.2rem);
+    line-height: 0.86;
+    letter-spacing: -0.065em;
+    margin: 1.35rem 0 1.5rem;
+  }
+  h1 em { display: inline-block; color: var(--gold); font-style: italic; }
+  .hero-desc {
+    max-width: 520px;
+    margin: 0;
+    color: rgba(251,250,247,0.72);
+    font-size: 1.06rem;
+    line-height: 1.8;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 2rem;
+  }
+  .pill {
+    border: 1px solid rgba(251,250,247,0.14);
+    background: rgba(255,255,255,0.045);
+    color: rgba(251,250,247,0.72);
+    border-radius: 999px;
+    padding: 0.58rem 0.82rem;
+    font-size: 0.78rem;
+  }
+  .hero-gallery {
+    height: min(76vh, 760px);
+    min-height: 560px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr 0.78fr;
+    grid-template-rows: 1fr 0.68fr 0.86fr;
+    gap: 0.85rem;
+    transform: rotate(-1.2deg);
+  }
+  .hero-shot {
+    position: relative;
+    overflow: hidden;
+    border-radius: clamp(18px, 2vw, 34px);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    isolation: isolate;
+  }
+  .hero-shot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.76));
+    z-index: 1;
+  }
+  .hero-shot img { filter: saturate(0.98) contrast(1.05); transition: transform 0.7s ease; }
+  .hero-shot:hover img { transform: scale(1.06); }
+  .hero-shot b {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 2;
+    font-family: "DM Mono", monospace;
+    color: rgba(251,250,247,0.88);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .hero-shot:nth-child(1) { grid-column: 1; grid-row: 1 / 3; }
+  .hero-shot:nth-child(2) { grid-column: 2 / 4; grid-row: 1; transform: translateY(26px); }
+  .hero-shot:nth-child(3) { grid-column: 2; grid-row: 2 / 4; }
+  .hero-shot:nth-child(4) { grid-column: 3; grid-row: 2; transform: translateY(34px); }
+  .hero-shot:nth-child(5) { grid-column: 1; grid-row: 3; transform: translateY(-14px); }
+  .hero-shot:nth-child(6) { grid-column: 3; grid-row: 3; }
+  .floating-card {
+    position: absolute;
+    right: 4%;
+    bottom: 8%;
+    z-index: 3;
+    width: 238px;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 24px;
+    padding: 1rem;
+    background: rgba(12,12,12,0.68);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.42);
+    transform: rotate(1.2deg);
+  }
+  .floating-card .mini-row { display: flex; align-items: center; gap: 0.7rem; }
+  .floating-card .mini-img {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    overflow: hidden;
+    flex: 0 0 auto;
+  }
+  .floating-card strong { display: block; font-family: "Playfair Display", serif; font-size: 1.05rem; line-height: 1.1; }
+  .floating-card span { display: block; margin-top: 0.22rem; color: rgba(251,250,247,0.56); font-size: 0.75rem; line-height: 1.35; }
+
+  /* STATS */
+  .stats {
+    position: relative;
+    z-index: 4;
+    border-block: 1px solid rgba(201,168,76,0.2);
+    background: linear-gradient(90deg, var(--gold), var(--gold-2));
+    color: var(--ink);
+  }
+  .stats-inner {
+    width: min(var(--max), calc(100% - 40px));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .stat {
+    min-height: 116px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid rgba(7,7,7,0.18);
+    padding: 1.1rem 1.3rem;
+  }
+  .stat:last-child { border-right: 0; }
+  .stat strong {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+  .stat span { margin-top: 0.35rem; color: rgba(7,7,7,0.62); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* SERVICES */
+  .services { padding: 7.5rem 0; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .service-card {
+    position: relative;
+    min-height: 440px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+    isolation: isolate;
+  }
+  .service-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.84)),
+      linear-gradient(120deg, rgba(201,168,76,0.16), transparent 50%);
+  }
+  .service-card img { position: absolute; inset: 0; transition: transform 0.75s ease; }
+  .service-card:hover img { transform: scale(1.08); }
+  .service-content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 1.6rem;
+  }
+  .service-num {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(251,250,247,0.1);
+    border: 1px solid rgba(251,250,247,0.22);
+    color: var(--gold-2);
+    font-size: 0.72rem;
+    margin-bottom: 1rem;
+  }
+  .service-card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.68rem;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.6rem;
+  }
+  .service-card p {
+    margin: 0;
+    color: rgba(251,250,247,0.72);
+    line-height: 1.65;
+    font-size: 0.94rem;
+  }
+  .service-price {
+    display: inline-flex;
+    margin-top: 1.1rem;
+    padding: 0.5rem 0.72rem;
+    border-radius: 999px;
+    color: var(--ink);
+    background: var(--gold-2);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* STORY */
+  .story {
+    padding: 7rem 0;
+    background: var(--cream);
+    color: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .story::before {
+    content: "";
+    position: absolute;
+    right: -12rem;
+    top: -10rem;
+    width: 34rem;
+    height: 34rem;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.22);
+  }
+  .story-wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .story .eyebrow { color: var(--copper); }
+  .story .section-title em { color: var(--copper); }
+  .story .section-copy { color: rgba(7,7,7,0.66); }
+  .story-points {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+  .story-point {
+    border-radius: 20px;
+    padding: 1.1rem;
+    background: rgba(255,255,255,0.54);
+    border: 1px solid rgba(7,7,7,0.08);
+  }
+  .story-point strong { display: block; font-family: "Playfair Display", serif; font-size: 1.25rem; }
+  .story-point span { display: block; margin-top: 0.28rem; color: rgba(7,7,7,0.6); font-size: 0.88rem; line-height: 1.5; }
+  .image-stack {
+    min-height: 610px;
+    position: relative;
+  }
+  .stack-card {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 30px;
+    box-shadow: 0 24px 70px rgba(47,35,16,0.24);
+    border: 10px solid var(--cream-2);
+    background: var(--white);
+  }
+  .stack-card.one { left: 0; top: 2rem; width: 68%; height: 68%; transform: rotate(-4deg); }
+  .stack-card.two { right: 0; top: 0; width: 48%; height: 42%; transform: rotate(5deg); }
+  .stack-card.three { right: 3rem; bottom: 0; width: 55%; height: 43%; transform: rotate(2deg); }
+  .stack-note {
+    position: absolute;
+    left: 3rem;
+    bottom: 2.5rem;
+    max-width: 230px;
+    border-radius: 22px;
+    padding: 1rem 1.1rem;
+    background: var(--ink);
+    color: var(--white);
+    box-shadow: 0 20px 56px rgba(0,0,0,0.28);
+  }
+  .stack-note b { color: var(--gold-2); }
+  .stack-note p { margin: 0.35rem 0 0; color: rgba(251,250,247,0.64); line-height: 1.55; font-size: 0.82rem; }
+
+  /* FRAMING FEATURE */
+  .feature {
+    padding: 7rem 0;
+    background: var(--ink);
+  }
+  .feature-wrap {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  .feature-main {
+    border-radius: var(--radius);
+    overflow: hidden;
+    min-height: 640px;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.09);
+  }
+  .feature-main::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.78));
+  }
+  .feature-caption {
+    position: absolute;
+    left: 2rem;
+    right: 2rem;
+    bottom: 2rem;
+    z-index: 2;
+  }
+  .feature-caption h2 { max-width: 680px; }
+  .feature-side {
+    border-radius: var(--radius);
+    background: linear-gradient(150deg, rgba(201,168,76,0.12), rgba(255,255,255,0.04));
+    border: 1px solid rgba(255,255,255,0.09);
+    padding: clamp(1.4rem, 3vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .feature-list { list-style: none; padding: 0; margin: 1.6rem 0 0; }
+  .feature-list li {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+    color: rgba(251,250,247,0.68);
+    line-height: 1.55;
+  }
+  .feature-list li::before {
+    content: "";
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--gold-2), var(--gold));
+    box-shadow: 0 0 0 6px rgba(201,168,76,0.11);
+  }
+  .mini-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+  .mini-gallery .thumb {
+    height: 150px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .mini-gallery .thumb:first-child { grid-column: span 2; height: 190px; }
+
+  /* GALLERY */
+  .gallery {
+    padding: 7rem 0 7.5rem;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(201,168,76,0.13), transparent 24rem),
+      #101010;
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 122px;
+    gap: 0.9rem;
+  }
+  .portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .portfolio-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 25%, rgba(0,0,0,0.78));
+  }
+  .portfolio-item img { transition: transform 0.75s ease; }
+  .portfolio-item:hover img { transform: scale(1.07); }
+  .portfolio-item span {
+    position: absolute;
+    left: 1rem;
+    bottom: 0.9rem;
+    z-index: 2;
+    color: rgba(251,250,247,0.86);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .p1 { grid-column: span 5; grid-row: span 4; }
+  .p2 { grid-column: span 3; grid-row: span 2; }
+  .p3 { grid-column: span 4; grid-row: span 3; }
+  .p4 { grid-column: span 3; grid-row: span 2; }
+  .p5 { grid-column: span 3; grid-row: span 2; }
+  .p6 { grid-column: span 4; grid-row: span 3; }
+  .p7 { grid-column: span 4; grid-row: span 2; }
+  .p8 { grid-column: span 4; grid-row: span 2; }
+  .p9 { grid-column: span 4; grid-row: span 2; }
+  .p10 { grid-column: span 4; grid-row: span 2; }
+
+  /* PASSPORT */
+  .passport {
+    padding: 7rem 0;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .passport-wrap {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4.5rem;
+    align-items: center;
+  }
+  .passport .eyebrow { color: var(--blue); }
+  .passport .section-title em { color: var(--blue); }
+  .passport .section-copy { color: rgba(7,7,7,0.68); }
+  .passport-card {
+    position: relative;
+    min-height: 620px;
+    border-radius: 38px;
+    padding: 1.2rem;
+    background: linear-gradient(140deg, #1b3150, #102033 62%, #091421);
+    box-shadow: 0 28px 90px rgba(4,12,24,0.28);
+    overflow: hidden;
+  }
+  .passport-card::before {
+    content: "PASSPORT PHOTO / VISA PHOTO / ID PHOTO";
+    position: absolute;
+    left: -2rem;
+    bottom: 4.2rem;
+    color: rgba(255,255,255,0.07);
+    font-family: "DM Mono", monospace;
+    font-size: 3.4rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    transform: rotate(-8deg);
+  }
+  .portrait-sheet {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    min-height: 590px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.95);
+    padding: 1.2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr auto;
+    gap: 0.85rem;
+    transform: rotate(2deg);
+  }
+  .portrait-box {
+    border-radius: 18px;
+    overflow: hidden;
+    background: #dce4ed;
+    border: 1px solid rgba(7,7,7,0.08);
+  }
+  .sheet-label {
+    grid-column: span 2;
+    color: rgba(7,7,7,0.65);
+    font-family: "DM Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 0.25rem;
+  }
+  .price-circle {
+    position: absolute;
+    z-index: 3;
+    top: 2rem;
+    right: 1.6rem;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 16px 42px rgba(0,0,0,0.28);
+    transform: rotate(-9deg);
+  }
+  .price-circle strong { font-family: "Playfair Display", serif; font-size: 2.85rem; line-height: 0.85; }
+  .price-circle span { font-size: 0.66rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; }
+  .passport-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .step {
+    background: rgba(255,255,255,0.62);
+    border: 1px solid rgba(7,7,7,0.08);
+    border-radius: 20px;
+    padding: 1rem;
+  }
+  .step b { display: block; color: var(--blue); font-family: "DM Mono", monospace; font-size: 0.72rem; letter-spacing: 0.12em; margin-bottom: 0.45rem; }
+  .step span { display: block; color: rgba(7,7,7,0.64); line-height: 1.45; font-size: 0.86rem; }
+
+  /* PROCESS */
+  .process {
+    padding: 7rem 0;
+    background: #0d0d0d;
+  }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.9rem;
+    margin-top: 3rem;
+  }
+  .process-card {
+    border-radius: 26px;
+    border: 1px solid rgba(255,255,255,0.09);
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    overflow: hidden;
+  }
+  .process-img { height: 180px; overflow: hidden; }
+  .process-content { padding: 1.35rem; }
+  .process-content b { color: var(--gold-2); font-family: "DM Mono", monospace; font-size: 0.7rem; letter-spacing: 0.12em; }
+  .process-content h3 { font-family: "Playfair Display", serif; font-size: 1.32rem; margin: 0.55rem 0; letter-spacing: -0.02em; }
+  .process-content p { margin: 0; color: rgba(251,250,247,0.58); line-height: 1.6; font-size: 0.88rem; }
+
+  /* LOCATION */
+  .location {
+    padding: 7rem 0;
+    background:
+      linear-gradient(180deg, rgba(201,168,76,0.06), transparent),
+      var(--ink);
+  }
+  .location-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .map-card, .location-info {
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.09);
+    background: rgba(255,255,255,0.04);
+    overflow: hidden;
+  }
+  .map-card { min-height: 620px; position: relative; }
+  .map-visual {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgba(201,168,76,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.08) 1px, transparent 1px),
+      radial-gradient(circle at 52% 45%, rgba(212,91,34,0.22), transparent 16rem),
+      #141414;
+    background-size: 48px 48px, 48px 48px, auto, auto;
+  }
+  .map-path {
+    position: absolute;
+    inset: 16%;
+    border: 2px dashed rgba(201,168,76,0.42);
+    border-radius: 38% 62% 52% 48%;
+    transform: rotate(-9deg);
+  }
+  .map-pin {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    background: var(--copper);
+    box-shadow: 0 0 0 10px rgba(212,91,34,0.16), 0 0 0 22px rgba(212,91,34,0.06);
+  }
+  .map-label-card {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    border-radius: 24px;
+    padding: 1.25rem;
+    background: rgba(7,7,7,0.72);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.11);
+  }
+  .map-label-card strong { display: block; font-family: "Playfair Display", serif; font-size: 1.4rem; }
+  .map-label-card span { display: block; margin-top: 0.4rem; color: rgba(251,250,247,0.6); line-height: 1.55; }
+  .location-photo {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 42%;
+    height: 210px;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 8px solid rgba(251,250,247,0.1);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.42);
+  }
+  .location-info { padding: clamp(1.4rem, 4vw, 3rem); }
+  .info-block { padding: 1.25rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .info-label { color: rgba(251,250,247,0.38); font-size: 0.68rem; }
+  .info-value { margin-top: 0.45rem; color: rgba(251,250,247,0.82); line-height: 1.55; }
+  .info-value a { color: var(--gold-2); text-decoration: none; }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem 1rem; margin-top: 0.7rem; }
+  .hour-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: rgba(251,250,247,0.62);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 0.46rem 0;
+    font-size: 0.88rem;
+  }
+  .hour-row.today { color: var(--gold-2); font-weight: 800; }
+  .landmark-note {
+    margin-top: 1.2rem;
+    border-radius: 20px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.22);
+    padding: 1rem;
+    color: rgba(251,250,247,0.7);
+    line-height: 1.65;
+    font-size: 0.9rem;
+  }
+
+  /* TRUST */
+  .trust {
+    padding: 7rem 0;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .trust .eyebrow { color: var(--green); }
+  .trust .section-title em { color: var(--green); }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.9rem;
+    margin-top: 3rem;
+  }
+  .trust-card {
+    min-height: 260px;
+    border-radius: 26px;
+    padding: 1.4rem;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(7,7,7,0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .trust-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(47,35,16,0.12); }
+  .trust-card .mark {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--gold-2);
+    display: grid;
+    place-items: center;
+    font-family: "DM Mono", monospace;
+    font-size: 0.75rem;
+  }
+  .trust-card h3 { font-family: "Playfair Display", serif; font-size: 1.32rem; margin: 1.2rem 0 0.55rem; }
+  .trust-card p { color: rgba(7,7,7,0.62); line-height: 1.65; margin: 0; font-size: 0.9rem; }
+
+  /* CTA */
+  .cta {
+    padding: 6.5rem 0;
+    background:
+      linear-gradient(110deg, rgba(7,7,7,0.82), rgba(7,7,7,0.54)),
+      url("https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1800&q=80") center/cover;
+  }
+  .cta-box {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+  }
+  .cta h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+    margin: 0;
+  }
+  .cta h2 em { color: var(--gold-2); font-style: italic; }
+  .cta p { color: rgba(251,250,247,0.66); line-height: 1.8; max-width: 650px; }
+  .cta-actions { display: flex; flex-direction: column; gap: 0.8rem; }
+
+  /* FOOTER */
+  footer {
+    background: #070707;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 4.5rem 0 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .footer-tagline { color: rgba(251,250,247,0.45); line-height: 1.7; max-width: 280px; margin-top: 1rem; }
+  .footer-col h4 { color: var(--gold-2); font-family: "DM Mono", monospace; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; margin: 0 0 1rem; }
+  .footer-col ul { list-style: none; padding: 0; margin: 0; }
+  .footer-col li { margin: 0.55rem 0; }
+  .footer-col a, .footer-col p { color: rgba(251,250,247,0.52); text-decoration: none; line-height: 1.65; font-size: 0.9rem; }
+  .footer-col a:hover { color: var(--gold-2); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    color: rgba(251,250,247,0.34);
+    font-size: 0.78rem;
+  }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1080px) {
+    .hero-wrap, .story-wrap, .feature-wrap, .passport-wrap, .location-wrap { grid-template-columns: 1fr; }
+    .hero-gallery { min-height: 640px; height: 70vh; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-grid, .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    .feature-main { min-height: 520px; }
+    .nav-links { display: none; }
+    .cta-box { grid-template-columns: 1fr; }
+    .cta-actions { flex-direction: row; flex-wrap: wrap; }
+  }
+  @media (max-width: 760px) {
+    .container { width: min(100% - 28px, var(--max)); }
+    .nav { top: 8px; width: calc(100% - 16px); }
+    .nav-call { padding: 0.65rem 0.8rem; }
+    .hero { padding-top: 7.2rem; }
+    h1 { font-size: clamp(3.45rem, 18vw, 5.4rem); }
+    .hero-gallery {
+      min-height: 480px;
+      height: 54vh;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 0.65rem;
+      transform: none;
+    }
+    .hero-shot:nth-child(n) { grid-column: auto; grid-row: auto; transform: none; }
+    .hero-shot:nth-child(1) { grid-row: span 2; }
+    .hero-shot:nth-child(3) { grid-row: span 2; }
+    .floating-card { display: none; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); width: 100%; }
+    .stat { min-height: 96px; border-bottom: 1px solid rgba(7,7,7,0.16); }
+    .stat:nth-child(even) { border-right: 0; }
+    .services, .story, .feature, .gallery, .passport, .process, .location, .trust, .cta { padding: 5rem 0; }
+    .section-head { display: block; }
+    .services-grid, .process-grid, .trust-grid { grid-template-columns: 1fr; }
+    .service-card { min-height: 390px; }
+    .image-stack { min-height: 500px; }
+    .stack-card.one { width: 76%; height: 60%; }
+    .stack-card.two { width: 55%; height: 34%; }
+    .stack-card.three { right: 0; width: 64%; }
+    .portfolio-grid { grid-template-columns: 1fr; grid-auto-rows: 280px; }
+    .portfolio-item { grid-column: auto !important; grid-row: auto !important; }
+    .passport-card { min-height: 500px; }
+    .portrait-sheet { min-height: 470px; }
+    .price-circle { width: 108px; height: 108px; }
+    .price-circle strong { font-size: 2.3rem; }
+    .steps { grid-template-columns: 1fr; }
+    .map-card { min-height: 520px; }
+    .location-photo { display: none; }
+    .hours-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; }
+  }
+  @media (max-width: 520px) {
+    .nav-call { font-size: 0; }
+    .nav-call::after { content: "Call"; font-size: 0.72rem; }
+    .hero-actions, .passport-actions, .cta-actions { flex-direction: column; align-items: stretch; }
+    .btn { width: 100%; }
+    .story-points { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#home" class="brand">Image<span>+</span></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#passport">Passport</a>
+      <a href="#location">Location</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="tel:0733443466" class="nav-call">Call Us</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-wrap">
+        <div class="hero-copy reveal">
+          <div class="eyebrow mono">Sunnybank Plaza Photo Studio</div>
+          <h1>Print your <em>moments</em> beautifully.</h1>
+          <p class="hero-desc">Premium photo printing, canvas, custom framing, passport photos and design support from a friendly local studio inside Sunnybank Plaza.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#services">Explore Services</a>
+            <a class="btn btn-ghost" href="tel:0733443466">(07) 3344 3466</a>
+          </div>
+          <div class="hero-pills" aria-label="Studio highlights">
+            <span class="pill">Same-day options</span>
+            <span class="pill">Passport photos in minutes</span>
+            <span class="pill">Custom framing advice</span>
+          </div>
+        </div>
+
+        <div class="hero-gallery reveal" aria-label="Photo printing gallery preview">
+          <figure class="hero-shot"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80" alt="Close-up of a camera and photography equipment"><b>Studio Prints</b></figure>
+          <figure class="hero-shot"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=80" alt="Framed artwork in a stylish room"><b>Framing</b></figure>
+          <figure class="hero-shot"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80" alt="Portrait photo suitable for printing"><b>Portraits</b></figure>
+          <figure class="hero-shot"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80" alt="Landscape image print example"><b>Canvas</b></figure>
+          <figure class="hero-shot"><img src="https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?auto=format&fit=crop&w=800&q=80" alt="Pet photography print example"><b>Pets</b></figure>
+          <figure class="hero-shot"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Beach landscape photograph"><b>Travel</b></figure>
+          <aside class="floating-card" aria-label="Passport photo highlight">
+            <div class="mini-row">
+              <div class="mini-img"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=300&q=80" alt="Portrait photo sample"></div>
+              <div>
+                <strong>$25 passport photos</strong>
+                <span>Walk in for compliant ID, visa and passport photo sets.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Image Plus highlights">
+      <div class="stats-inner">
+        <div class="stat"><strong>20+</strong><span>Years experience</span></div>
+        <div class="stat"><strong>1000s</strong><span>Photos printed</span></div>
+        <div class="stat"><strong>$2.50</strong><span>Prints from</span></div>
+        <div class="stat"><strong>5 star</strong><span>Customer care</span></div>
+        <div class="stat"><strong>6 days</strong><span>Open weekly</span></div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow mono">What we do</div>
+            <h2 class="section-title">Photo services with a <em>premium finish</em></h2>
+          </div>
+          <p class="section-copy">A more visual service grid helps customers understand what you offer at a glance, while the pricing tags keep the page practical and conversion-focused.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Canvas artwork displayed on a wall" loading="lazy">
+            <div class="service-content"><span class="service-num mono">01</span><h3>Canvas Prints</h3><p>Gallery-wrapped canvas prints with crisp detail, rich colour and custom size options for homes, gifts and office walls.</p><span class="service-price">From $80-$300+</span></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=900&q=80" alt="Printed photographs and camera" loading="lazy">
+            <div class="service-content"><span class="service-num mono">02</span><h3>Photo Prints</h3><p>Everyday prints, enlargements, family photos, event prints and keepsakes produced with vibrant colour and care.</p><span class="service-price">From $2.50-$100</span></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=900&q=80" alt="Professional portrait photo" loading="lazy">
+            <div class="service-content"><span class="service-num mono">03</span><h3>Passport Photos</h3><p>Compliant passport, visa and ID photos taken and printed on the spot, usually ready within minutes.</p><span class="service-price">$25 per set</span></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80" alt="Framed prints in a studio interior" loading="lazy">
+            <div class="service-content"><span class="service-num mono">04</span><h3>Custom Framing</h3><p>Bespoke framing solutions for artwork, photographs, certificates and memorabilia with expert style advice.</p><span class="service-price">Custom pricing</span></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80" alt="Design desk with creative layout" loading="lazy">
+            <div class="service-content"><span class="service-num mono">05</span><h3>Design Services</h3><p>Flyers, posters, banners, signage and visual communication designs prepared for professional print output.</p><span class="service-price">Get a quote</span></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80" alt="Large landscape photo print" loading="lazy">
+            <div class="service-content"><span class="service-num mono">06</span><h3>Custom Size Print</h3><p>Need something larger, smaller or more unusual? Bring your idea in and we will help prepare it for print.</p><span class="service-price">Custom pricing</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="container story-wrap">
+        <div class="image-stack reveal" aria-label="Printed photo examples">
+          <div class="stack-card one"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80" alt="Large scenic print"></div>
+          <div class="stack-card two"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=80" alt="Portrait print"></div>
+          <div class="stack-card three"><img src="https://images.unsplash.com/photo-1495567720989-cebdbdd97913?auto=format&fit=crop&w=800&q=80" alt="Sunset photo print"></div>
+          <div class="stack-note"><b>More image-led design</b><p>The updated page uses layered photography to make the brand feel tactile, warm and print-focused.</p></div>
+        </div>
+        <div class="reveal">
+          <div class="eyebrow mono">From file to frame</div>
+          <h2 class="section-title">A polished studio experience from <em>camera roll</em> to wall.</h2>
+          <p class="section-copy">Customers can walk in with phone photos, artwork, files or documents and leave with beautifully finished prints, frames and passport photos.</p>
+          <div class="story-points">
+            <div class="story-point"><strong>Bring it in</strong><span>Phone photos, USB files, documents, art, certificates or existing frames.</span></div>
+            <div class="story-point"><strong>Refine it</strong><span>We help choose size, material, finish, frame style and print format.</span></div>
+            <div class="story-point"><strong>Print it</strong><span>Professional output for photo prints, canvas, signage and custom sizes.</span></div>
+            <div class="story-point"><strong>Display it</strong><span>Finished pieces ready to gift, hang, archive or present professionally.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="framing">
+      <div class="container feature-wrap">
+        <div class="feature-main reveal">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1400&q=80" alt="Framed art and interior wall" loading="lazy">
+          <div class="feature-caption">
+            <div class="eyebrow mono">Craftsmanship</div>
+            <h2 class="section-title">Frames that <em>tell stories</em></h2>
+          </div>
+        </div>
+        <div class="feature-side reveal">
+          <div>
+            <p class="section-copy">This feature panel adds a stronger editorial moment to the page and gives framing the premium feel it deserves.</p>
+            <ul class="feature-list">
+              <li>Huge range of moulding styles including classic, modern, rustic and minimal.</li>
+              <li>Archival material choices to protect prints, certificates and artwork.</li>
+              <li>Expert advice to match colour, decor, purpose and budget.</li>
+              <li>Canvas stretching, re-framing and custom sizing options available.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="mini-gallery">
+              <div class="thumb"><img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&q=80" alt="Creative workspace for framing" loading="lazy"></div>
+              <div class="thumb"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=500&q=80" alt="Night sky print" loading="lazy"></div>
+              <div class="thumb"><img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=500&q=80" alt="Event photo print" loading="lazy"></div>
+            </div>
+            <div style="margin-top:1rem"><a class="btn btn-gold" href="tel:0733443466">Get a framing quote</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow mono">Our work</div>
+            <h2 class="section-title">More images, more texture, more <em>proof</em>.</h2>
+          </div>
+          <p class="section-copy">A fuller gallery makes the page feel alive and gives customers inspiration for portraits, pets, landscapes, events, certificates and wall art.</p>
+        </div>
+        <div class="portfolio-grid reveal">
+          <figure class="portfolio-item p1"><img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1100&q=80" alt="Landscape canvas print" loading="lazy"><span>Landscape canvas</span></figure>
+          <figure class="portfolio-item p2"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=700&q=80" alt="Portrait print" loading="lazy"><span>Portrait print</span></figure>
+          <figure class="portfolio-item p3"><img src="https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?auto=format&fit=crop&w=900&q=80" alt="Pet portrait" loading="lazy"><span>Pet photos</span></figure>
+          <figure class="portfolio-item p4"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Travel print" loading="lazy"><span>Travel memories</span></figure>
+          <figure class="portfolio-item p5"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80" alt="Night sky artwork" loading="lazy"><span>Fine art</span></figure>
+          <figure class="portfolio-item p6"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Framed art on wall" loading="lazy"><span>Wall framing</span></figure>
+          <figure class="portfolio-item p7"><img src="https://images.unsplash.com/photo-1495567720989-cebdbdd97913?auto=format&fit=crop&w=800&q=80" alt="Sunset print" loading="lazy"><span>Event prints</span></figure>
+          <figure class="portfolio-item p8"><img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=800&q=80" alt="Photography equipment" loading="lazy"><span>Photo studio</span></figure>
+          <figure class="portfolio-item p9"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80" alt="Graphic design material" loading="lazy"><span>Design work</span></figure>
+          <figure class="portfolio-item p10"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="Business team design print project" loading="lazy"><span>Business prints</span></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="passport" id="passport">
+      <div class="container passport-wrap">
+        <div class="reveal">
+          <div class="eyebrow mono">Fast and official</div>
+          <h2 class="section-title">Passport photos <em>in minutes</em>.</h2>
+          <p class="section-copy">Need a passport, visa or ID photo fast? Walk in for a professional photo set prepared for official requirements, printed on the spot and ready to take away.</p>
+          <div class="steps">
+            <div class="step"><b>01</b><span>Walk in to the Sunnybank Plaza studio.</span></div>
+            <div class="step"><b>02</b><span>We capture, check and prepare your photo.</span></div>
+            <div class="step"><b>03</b><span>Leave with your printed set in minutes.</span></div>
+          </div>
+          <div class="passport-actions">
+            <a href="tel:0733443466" class="btn btn-dark">Call about passport photos</a>
+            <a href="#location" class="btn btn-ghost" style="color:#070707;border-color:rgba(7,7,7,0.18)">Find the studio</a>
+          </div>
+        </div>
+        <div class="passport-card reveal" aria-label="Passport photo visual">
+          <div class="price-circle"><strong>$25</strong><span>per set</span></div>
+          <div class="portrait-sheet">
+            <div class="portrait-box"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80" alt="Passport photo portrait sample" loading="lazy"></div>
+            <div class="portrait-box"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80" alt="Passport photo portrait sample duplicate" loading="lazy"></div>
+            <div class="portrait-box"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80" alt="Passport photo portrait sample duplicate" loading="lazy"></div>
+            <div class="portrait-box"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80" alt="Passport photo portrait sample duplicate" loading="lazy"></div>
+            <div class="sheet-label"><span>Image Plus</span><span>Sunnybank Plaza</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow mono">How it works</div>
+            <h2 class="section-title">Simple, friendly, <em>done right</em>.</h2>
+          </div>
+          <p class="section-copy">This new process section adds confidence and helps first-time customers know exactly what to expect.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-card reveal"><div class="process-img"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Selecting photo files on a laptop" loading="lazy"></div><div class="process-content"><b>STEP 01</b><h3>Choose your files</h3><p>Bring photos on your phone, camera card, USB or cloud storage.</p></div></article>
+          <article class="process-card reveal"><div class="process-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Design and preparation screen" loading="lazy"></div><div class="process-content"><b>STEP 02</b><h3>Prepare for print</h3><p>We help with sizing, cropping, format, finish and print-ready setup.</p></div></article>
+          <article class="process-card reveal"><div class="process-img"><img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=700&q=80" alt="Printed photographs" loading="lazy"></div><div class="process-content"><b>STEP 03</b><h3>Print with care</h3><p>Your photos are produced with attention to colour, detail and presentation.</p></div></article>
+          <article class="process-card reveal"><div class="process-img"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="Finished framed artwork on wall" loading="lazy"></div><div class="process-content"><b>STEP 04</b><h3>Enjoy or gift</h3><p>Take home prints, canvas, frames, posters or official photo sets.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="location" id="location">
+      <div class="container location-wrap">
+        <div class="map-card reveal" aria-label="Sunnybank Plaza location visual">
+          <div class="map-visual"></div>
+          <div class="map-path"></div>
+          <div class="map-pin"></div>
+          <div class="location-photo"><img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=700&q=80" alt="Shopping centre architectural detail" loading="lazy"></div>
+          <div class="map-label-card">
+            <strong>Shop 31A, Sunnybank Plaza</strong>
+            <span>Find us next to The Reject Shop, directly opposite Zarraffa's Coffee.</span>
+          </div>
+        </div>
+
+        <div class="location-info reveal">
+          <div class="eyebrow mono">Find us</div>
+          <h2 class="section-title">Visit our <em>studio</em></h2>
+          <div class="info-block"><div class="info-label mono">Address</div><div class="info-value">Shop/31A Sunnybank Plaza<br>Sunnybank QLD 4109</div></div>
+          <div class="info-block"><div class="info-label mono">Phone</div><div class="info-value"><a href="tel:0733443466">(07) 3344 3466</a></div></div>
+          <div class="info-block">
+            <div class="info-label mono">Trading hours</div>
+            <div class="hours-grid" id="hoursGrid">
+              <div class="hour-row" data-day="1"><span>Monday</span><span>9am-5:30pm</span></div>
+              <div class="hour-row" data-day="2"><span>Tuesday</span><span>9am-5:30pm</span></div>
+              <div class="hour-row" data-day="3"><span>Wednesday</span><span>9am-5:30pm</span></div>
+              <div class="hour-row" data-day="4"><span>Thursday</span><span>9am-6:30pm</span></div>
+              <div class="hour-row" data-day="5"><span>Friday</span><span>9am-5:30pm</span></div>
+              <div class="hour-row" data-day="6"><span>Saturday</span><span>9:30am-4:30pm</span></div>
+              <div class="hour-row" data-day="0"><span>Sunday</span><span>Closed</span></div>
+            </div>
+          </div>
+          <div class="landmark-note"><strong>Landmark:</strong> Located inside Sunnybank Plaza, home to Coles, Kmart and Hoyts Cinema. A clear directions button helps mobile visitors call or navigate quickly.</div>
+          <div style="margin-top:1.2rem;display:flex;gap:.8rem;flex-wrap:wrap">
+            <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=Shop%2031A%20Sunnybank%20Plaza%20Sunnybank%20QLD%204109" target="_blank" rel="noopener">Get directions</a>
+            <a class="btn btn-ghost" href="tel:0733443466">Call the studio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow mono">Why Image Plus</div>
+          <h2 class="section-title">Quality you can <em>see and feel</em>.</h2>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card reveal"><div><span class="mark">01</span><h3>Colour accuracy</h3><p>Professional print preparation for true-to-life colour and consistent results.</p></div></article>
+          <article class="trust-card reveal"><div><span class="mark">02</span><h3>Fast turnaround</h3><p>Many photo and ID jobs can be completed same day or within minutes.</p></div></article>
+          <article class="trust-card reveal"><div><span class="mark">03</span><h3>Personal service</h3><p>Friendly local help for sizing, cropping, paper choice, framing and display.</p></div></article>
+          <article class="trust-card reveal"><div><span class="mark">04</span><h3>Any size orders</h3><p>From small keepsakes to larger display prints, canvas and custom projects.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container cta-box reveal">
+        <div>
+          <div class="eyebrow mono">Ready when you are</div>
+          <h2>Print something <em>beautiful</em> today.</h2>
+          <p>Call Image Plus, walk into Sunnybank Plaza, or bring your files in-store and we will help turn them into prints, frames and finished pieces.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-gold" href="tel:0733443466">Call now</a>
+          <a class="btn btn-ghost" href="#location">Visit us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand">Image<span>+</span></a>
+          <p class="footer-tagline">Sunnybank's trusted photo printing, framing, passport photo and visual communication studio.</p>
+        </div>
+        <div class="footer-col"><h4>Services</h4><ul><li><a href="#services">Canvas Prints</a></li><li><a href="#services">Photo Prints</a></li><li><a href="#passport">Passport Photos</a></li><li><a href="#framing">Custom Framing</a></li><li><a href="#services">Design Services</a></li></ul></div>
+        <div class="footer-col"><h4>Visit</h4><ul><li><a href="#location">Shop/31A Sunnybank Plaza</a></li><li><a href="#location">Sunnybank QLD 4109</a></li><li><a href="tel:0733443466">(07) 3344 3466</a></li></ul></div>
+        <div class="footer-col"><h4>Hours</h4><p>Mon-Fri: 9am-5:30pm<br>Thu: 9am-6:30pm<br>Sat: 9:30am-4:30pm<br>Sun: Closed</p></div>
+      </div>
+      <div class="footer-bottom"><span>Copyright 2026 Image Plus. Sunnybank Plaza, QLD.</span><span>Photo Printing / Framing / Passport Photos / Design</span></div>
+    </div>
+  </footer>
+
+<script>
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 24);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, index) => {
+    el.style.transitionDelay = `${Math.min(index % 5, 4) * 70}ms`;
+    observer.observe(el);
+  });
+
+  const today = new Date().getDay();
+  document.querySelectorAll('.hour-row').forEach(row => {
+    if (Number(row.dataset.day) === today) row.classList.add('today');
+  });
+</script>
+</body>
+</html>
